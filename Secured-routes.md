@@ -1,8 +1,10 @@
 All the routes present here require the use of a Bearer JWT token sent through the Authorization header.
 
-# Product storage
+# Product resource
 
-Used to create a new product
+## Product storage
+
+Used to create a new product. Quantity specified here is used to create a new stock movement related to prodcut.
 
 ```
 POST /api/product
@@ -17,35 +19,34 @@ POST /api/product
 
 ### Response example
 
-```json
+```
 201 CREATED
 {
     "id": "uuid_off_the_product"
 }
 ```
 
-# Product detail
+## Product edition
 
-Retrieve details of a given product.
+Used to update a given product. Note here that you can't update quantity this way. To do so, you need to create a new stock movement.
 
 ```
-GET /api/product/{product_id}
+PUT /api/product/{product_id}
+{
+    "title": "Small Thistle View",
+    "description": null,
+    "price": 940198,
+    "vat": 10
+}
 ```
 
 ### Response example
 
-```json
+```
+200 OK
 {
-    "data": {
-        "id": "9c235438-2527-4761-ac34-436aab113e0c",
-        "title": "Small Thistle View",
-        "description": null,
-        "price": 940198,
-        "vat": 10,
-        "quantity": 0,
-        "created_at": "2024-05-26T20:31:47.000000Z",
-        "updated_at": "2024-05-26T20:31:47.000000Z",
-        "owner": null
-    }
+    "id": "id_of_the_product"
 }
 ```
+
+# Stock movements
