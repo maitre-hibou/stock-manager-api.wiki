@@ -70,4 +70,60 @@ POST /api/product/{product_id}/stock_movements
 }
 ```
 
+## Product stock movements list
+```json
+{
+    "data": [
+        {
+            "quantity": 10,
+            "direction": "in",
+            "created_at": "2024-05-26T20:31:47.000000Z"
+        },
+        { ... }
+    ],
+    "links": {
+        "first": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=1",
+        "last": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=3",
+        "prev": null,
+        "next": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=2"
+    },
+    "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 3,
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=1",
+                "label": "1",
+                "active": true
+            },
+            {
+                "url": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=2",
+                "label": "2",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=3",
+                "label": "3",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements?page=2",
+                "label": "Next &raquo;",
+                "active": false
+            }
+        ],
+        "path": "http://stock-manager.local/api/product/9c235438-2527-4761-ac34-436aab113e0c/stock_movements",
+        "per_page": 10,
+        "to": 10,
+        "total": 30
+    }
+}
+```
+
 # Stock movements
