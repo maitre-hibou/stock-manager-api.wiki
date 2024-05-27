@@ -135,3 +135,91 @@ GET /api/product/{product_uuid}/stock_movements
 ```
 
 # Stock movements
+
+Stock movement routes are restricted to administrators only.
+
+## Stock movements list
+
+Used to retrieve the list of stock movements
+
+```
+GET /api/stock_movements
+```
+
+### Response example
+```json
+{
+    "data": [
+        {
+            "quantity": 10,
+            "direction": "in",
+            "created_at": "2024-05-26T20:31:47.000000Z"
+        },
+        { ... }
+    ],
+    "links": {
+        "first": "http://stock-manager.local/api/stock_movements?page=1",
+        "last": "http://stock-manager.local/api/stock_movements?page=3",
+        "prev": null,
+        "next": "http://stock-manager.local/api/stock_movements?page=2"
+    },
+    "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 3,
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/stock_movements?page=1",
+                "label": "1",
+                "active": true
+            },
+            {
+                "url": "http://stock-manager.local/api/stock_movements?page=2",
+                "label": "2",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/stock_movements?page=3",
+                "label": "3",
+                "active": false
+            },
+            {
+                "url": "http://stock-manager.local/api/stock_movements?page=2",
+                "label": "Next &raquo;",
+                "active": false
+            }
+        ],
+        "path": "http://stock-manager.local/api/stock_movements",
+        "per_page": 10,
+        "to": 10,
+        "total": 30
+    }
+}
+```
+
+## Stock movement creation
+
+Use this route to create a new stock movement.
+
+```
+POST /api/stock_movements
+{
+    "product_id": "product_uuid",
+    "quantity": 10,
+    "direction": "in"
+}
+```
+
+### Response example
+
+```
+201 CREATED
+{
+    "id": "id_of_the_stock_movement"
+}
+```
