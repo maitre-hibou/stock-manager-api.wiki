@@ -49,4 +49,25 @@ PUT /api/product/{product_id}
 }
 ```
 
+## Product stock movement creation
+
+Use this route to create a new stock movement related to given product.
+
+```
+POST /api/product/{product_id}/stock_movements
+{
+    "quantity": 10,
+    "direction": "in"
+}
+```
+
+### Response example
+
+```
+201 CREATED
+{
+    "id": "id_of_the_stock_movement"
+}
+```
+
 # Stock movements
