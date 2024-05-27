@@ -71,6 +71,14 @@ POST /api/product/{product_id}/stock_movements
 ```
 
 ## Product stock movements list
+
+Used to retrieve the list of stock movements related to a given product.
+
+```
+GET /api/product/{product_uuid}/stock_movements
+```
+
+### Response example
 ```json
 {
     "data": [
